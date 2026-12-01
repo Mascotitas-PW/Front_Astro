@@ -1,14 +1,17 @@
+import { useEffect, useState } from 'react';
 import { useStore } from '../hooks/useStore';
 import { dinero } from '../services/pedidos';
 import { t } from '../i18n';
 
 export function CartModal({ isOpen, onClose, onGoToCheckout }) {
   const { carrito, eliminarDelCarrito, actualizarCantidad, totalCarrito } = useStore();
+  const [topOffset, setTopOffset] = useState(0);
+  useEffect(() => { if (!isOpen) return; const tb = document.querySelector('.topbar'); if (tb) setTopOffset(tb.getBoundingClientRect().bottom); }, [isOpen]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="cart-fondo" onClick={onClose}>
+    <div className="cart-fondo" style={{ top: topOffset }} onClick={onClose}>
       <div className="cart-panel" onClick={(e) => e.stopPropagation()}>
         <div>
           <div className="cart-cab">

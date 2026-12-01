@@ -240,7 +240,7 @@ input[type="radio"] { width: 1.3rem; height: 1.3rem; border-radius: 50%; }
 .modal-fondo { padding: 1rem; align-items: center; justify-content: center; }
 
 .cart-panel {
-  width: min(480px, 100vw); height: 100dvh;
+  width: min(480px, 100vw); height: 100%;
   padding: 1.8rem 1.8rem max(1.8rem, env(safe-area-inset-bottom));
   display: flex; flex-direction: column; justify-content: space-between;
   background: var(--neu-bg); box-shadow: -10px 0 30px rgba(0, 0, 0, .25); overflow-y: auto;

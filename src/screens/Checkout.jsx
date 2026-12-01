@@ -23,8 +23,11 @@ export const Checkout = ({ onBackToHome }) => {
   const [rateId, setRateId] = useState('');
   const [cotizando, setCotizando] = useState(false);
   const tarifaSeleccionada = cotizacion?.tarifas?.find((rate) => rate.id === rateId) ?? null;
+  const envioGratis = subtotal >= 500;
   const envio = tarifaSeleccionada ? Number(tarifaSeleccionada.importe) : null;
-  const centavos = Math.round((subtotal + (envio ?? 0)) * 100);
+  const descuentoEnvio = envioGratis && envio != null ? envio : 0;
+  const envioCobrado = envio == null ? 0 : envio - descuentoEnvio;
+  const centavos = Math.round((subtotal + envioCobrado) * 100);
   const ivaCentavos = Math.round(centavos * TASA_IVA);
   const iva = ivaCentavos / 100;
   const total = (centavos + ivaCentavos) / 100;
@@ -355,7 +358,7 @@ export const Checkout = ({ onBackToHome }) => {
           )}
         </div>
 
-        <ResumenPedido carrito={carrito} subtotal={subtotal} envio={envio} total={total} />
+        <ResumenPedido carrito={carrito} subtotal={subtotal} envio={envio} descuentoEnvio={descuentoEnvio} iva={iva} total={total} />
       </div>
     </main>
   );

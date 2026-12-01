@@ -134,6 +134,8 @@ const T = [
   ['res_vacio', 'Tu carrito está vacío.', 'Your cart is empty.'],
   ['res_envio', 'Envío', 'Shipping'],
   ['res_cotiza', 'Cotiza para ver el costo', 'Get a quote to see the cost'],
+  ['res_gratis', 'Envío gratis', 'Free shipping'],
+  ['res_descuento', 'Descuento de envío', 'Shipping discount'],
   ['res_iva', 'IVA (16%)', 'VAT (16%)'],
   ['res_total', 'Total', 'Total'],
   ['ok_gracias', '¡Gracias por tu compra!', 'Thank you for your purchase!'],

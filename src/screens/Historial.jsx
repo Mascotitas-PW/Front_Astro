@@ -8,7 +8,7 @@ import { SolicitarFactura } from '../components/SolicitarFactura';
 import { RegistrarVenta } from '../components/RegistrarVenta';
 import { t, estatus, formatoFecha } from '../i18n';
 
-const CAMPOS = 'id numeroPedidoUsuario fecha status total usuarioId nombreCompleto direccionEntrega codigoPostalEntrega coloniaEntrega ciudadEntrega estadoEntrega telefono latitud longitud paqueteria servicioEnvio costoEnvio';
+const CAMPOS = 'id numeroPedidoUsuario fecha status total usuarioId nombreCompleto direccionEntrega codigoPostalEntrega coloniaEntrega ciudadEntrega estadoEntrega telefono latitud longitud paqueteria servicioEnvio costoEnvio descuentoEnvio';
 const Q_MIS_PEDIDOS = `query MisPedidos($usuarioId: Int!) { pedidosPorUsuario(usuarioId: $usuarioId) { ${CAMPOS} } }`;
 const Q_TODOS = `query TodosLosPedidos { pedidos { ${CAMPOS} } }`;
 const Q_DETALLE = `query Detalle($pedidoId: Int!) { detallePedido(pedidoId: $pedidoId) { productoId cantidad precioUnitario } }`;
@@ -191,7 +191,7 @@ function FilaPedido({ p, esAdmin, columnas, abierto, actualizando, renglones, no
             <div>{estatus(p.status)}</div>
           )}
         </td>
-        <td>{dinero(p.total)}</td>
+        <td>{dinero(p.total)}{p.descuentoEnvio > 0 && <div style={{ fontSize: '.85rem' }}>{t('res_descuento')}: -{dinero(p.descuentoEnvio)}</div>}</td>
         <td>
           <div className="acciones" style={{ flexDirection: 'column', gap: '.4rem' }}>
             <button className="neu-btn neu-btn-sm neu-btn-primary" onClick={onToggle}>
