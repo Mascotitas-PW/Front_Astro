@@ -15,7 +15,7 @@ const T = [
   ['todas', 'Todas', 'All'],
   ['categorias', 'Categorías', 'Categories'],
   ['agotado', 'Agotado', 'Sold out'],
-  ['envioGratis', 'Envío gratis en compras mayores a $500 MXN', 'Free shipping on orders over $500 MXN'],
+  ['envioGratis', 'Envío gratis en compras de $500 MXN o más', 'Free shipping on orders of $500 MXN or more'],
   ['legalTerminos', 'Términos y condiciones', 'Terms and conditions'],
   ['legalPrivacidad', 'Aviso de privacidad', 'Privacy notice'],
   ['navPrincipal', 'Navegación principal', 'Main navigation'],
