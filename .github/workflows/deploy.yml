@@ -11,7 +11,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
-      - run: npm install
+      - run: npm ci
+      # Calidad/seguridad: falla con vulnerabilidades altas o críticas en dependencias
+      - run: npm audit --audit-level=high
+      - name: Pruebas automatizadas
+        run: npm test
       - run: npm run build
         env:
           PUBLIC_GRAPHQL_URL: ${{ vars.PUBLIC_GRAPHQL_URL }}
@@ -25,7 +29,7 @@ jobs:
 
   deploy:
     needs: build-test
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
