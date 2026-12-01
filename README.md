@@ -88,7 +88,7 @@ PUBLIC_PAYPAL_CLIENT_ID=...
 |`DETALLE_PRODUCTO`|Público|Ficha del producto y selector de cantidad|
 |`LOGIN` / `REGISTER`|Público|Correo/contraseña o Google|
 |`CHECKOUT`|Sesión|Entrega, cotización de envío, método de pago|
-|`HISTORIAL`|Sesión|Pedidos con detalle, mapa y botón de facturar|
+|`HISTORIAL`|Sesión|Pedidos con detalle, mapa, descuento de envío cuando aplica y botón de facturar|
 |`DOMICILIOS`|Sesión|Domicilios guardados|
 |`FACTURAS`|Sesión|Facturas emitidas (XML y PDF/HTML)|
 |`DASHBOARD`|Admin|Estadísticas, stock en vivo y CRUD de productos|
@@ -100,7 +100,7 @@ Para ir a otra pantalla se usa `cambiarPantalla('NOMBRE')` del store. La tienda 
 
 - **Sesión:** el token JWT y los datos del usuario se guardan en `localStorage` (`auth.js`). Se sincronizan entre pestañas con el evento `storage`.
 - **Catálogo:** se guarda en caché local para mostrarse al instante y se refresca en segundo plano; se actualiza en vivo con las suscripciones `onStockActualizado` y `onProductoCambiado`.
-- **Checkout:** el total que se muestra es informativo; el back recalcula el monto real. El pago con tarjeta usa el Brick de Mercado Pago, y el de PayPal crea y captura la orden en el back.
+- **Checkout:** el resumen muestra el envío cotizado y, si el subtotal es de $500 MXN o más, una línea de descuento de envío por el mismo importe, de modo que el envío queda en cero. El total que se muestra es informativo; el back recalcula el monto real. El pago con tarjeta usa el Brick de Mercado Pago, y el de PayPal crea y captura la orden en el back.
 - **Consentimiento legal:** la primera vez (y cada vez que cambia `VERSION_LEGAL`, actualmente `2026-11`) se pide aceptar términos y aviso de privacidad.
 - **Carrito:** vive en memoria del estado global; se vacía al cerrar sesión o recargar la página. El envío es gratis desde $500 MXN (subtotal igual o mayor a 500).
 - **Idioma:** el cambio de idioma no recarga la página; actualiza la URL (`/` o `/en/`) con `history.pushState`.
@@ -122,4 +122,3 @@ Para ir a otra pantalla se usa `cambiarPantalla('NOMBRE')` del store. La tienda 
 
 - Los nombres de producto y categoría no se traducen (vienen de la base de datos).
 - El costo de envío que muestra el carrito (`useCartStore.js`: gratis desde $500 MXN y $80 por debajo) es una estimación. El cobro real lo calcula el back: gratis desde $500 MXN y, por debajo de ese monto, la tarifa cotizada con Skydropx. Si la tarifa real es distinta de $80, el total del carrito no coincidirá con el cobrado.
-- `Historial` muestra el botón **Facturar pedido** solo cuando el back expone los datos de envío necesarios (`guiaNumero`, `urlRastreo`, `envioEstado`).
