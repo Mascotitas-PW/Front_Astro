@@ -48,7 +48,19 @@ export async function fetchGraphQL(query, variables = {}) {
     throw new Error(t('sinRed'));
   }
 
-  const json = await res.json();
+  let json;
+  try {
+    json = await res.json();
+  } catch {
+    throw new Error(
+      res.ok
+        ? 'El servidor no devolvió una respuesta válida.'
+        : `Error del servidor (${res.status}). Inténtalo nuevamente.`,
+    );
+  }
+  if (!res.ok && !json.errors) {
+    throw new Error(json.message || `Error del servidor (${res.status}). Inténtalo nuevamente.`);
+  }
   if (json.errors) {
     const e = json.errors[0];
     if (e.extensions?.code === 'AUTH_NOT_AUTHENTICATED') {

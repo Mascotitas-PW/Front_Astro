@@ -5,7 +5,7 @@ const BASE = GRAPHQL_ENDPOINT.replace(/\/graphql\/?$/, '');
 const CAMPOS_FACTURA = `
   id pedidoId numeroPedido usuarioId serie folio estado uuid fechaEmision
   subtotal iva total rfcReceptor razonSocialReceptor usoCfdi
-  tipoComprobante motivoError
+  tipoComprobante origen motivoError
 `;
 
 const CAMPOS_DATOS = `

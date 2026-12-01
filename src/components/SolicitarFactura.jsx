@@ -51,11 +51,26 @@ export function SolicitarFactura({ pedidoId, numeroPedido, onFacturaEmitida, onC
     setError(null);
     setEnviando(true);
     try {
+      const pedidoIdNormalizado = Number(pedidoId);
+      if (!Number.isInteger(pedidoIdNormalizado) || pedidoIdNormalizado <= 0) {
+        throw new Error('El pedido no es válido.');
+      }
+
       // Si eligió un perfil guardado y no editó, usar el id; si es nuevo o editó, mandar los datos
       const input = usandoPerfil && !form._editado
-        ? { pedidoId, datosFiscalesId: Number(perfilId), usoCfdi }
+        ? {
+            pedidoId: pedidoIdNormalizado,
+            datosFiscalesId: Number(perfilId),
+            rfc: null,
+            razonSocial: null,
+            regimenFiscal: null,
+            codigoPostalFiscal: null,
+            domicilioFiscal: null,
+            usoCfdi,
+          }
         : {
-            pedidoId,
+            pedidoId: pedidoIdNormalizado,
+            datosFiscalesId: null,
             rfc: form.rfc.trim().toUpperCase(),
             razonSocial: form.razonSocial.trim().toUpperCase(),
             regimenFiscal: form.regimenFiscal,
