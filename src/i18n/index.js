@@ -1,7 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
 const T = [
-  // ── comunes / layout ──
   ['buscar', 'Buscar productos...', 'Search products...'],
   ['historial', 'Mi historial de compras', 'My order history'],
   ['historialAdmin', 'Historial de compras', 'Order history'],
@@ -31,7 +30,6 @@ const T = [
   ['masIva', '+ IVA', '+ VAT'],
   ['dias', '{n} días', '{n} days'],
 
-  // ── Home ──
   ['home_cargando', 'Cargando productos', 'Loading products'],
   ['home_encontrados', '{n} productos encontrados', '{n} products found'],
   ['home_ninguno', 'No se encontraron productos.', 'No products found.'],
@@ -40,7 +38,6 @@ const T = [
   ['home_de', 'Productos de {c}', 'Products in {c}'],
   ['home_catalogo', 'Catálogo de productos', 'Product catalog'],
 
-  // ── DetalleProducto ──
   ['det_noEncontrado', 'Producto no encontrado.', 'Product not found.'],
   ['det_stock', 'Stock: {n} disponibles', 'Stock: {n} available'],
   ['det_cantidad', 'Cantidad:', 'Quantity:'],
@@ -51,7 +48,6 @@ const T = [
   ['det_agregar', 'Agregar al carrito', 'Add to cart'],
   ['det_volver', 'Volver al catálogo', 'Back to catalog'],
 
-  // ── CartModal ──
   ['cart_titulo', 'Tu carrito', 'Your cart'],
   ['cart_cerrar', 'Cerrar carrito', 'Close cart'],
   ['cart_vacio', 'El carrito está vacío.', 'Your cart is empty.'],
@@ -64,7 +60,6 @@ const T = [
   ['cart_seCalculan', 'Se calculan en checkout', 'Calculated at checkout'],
   ['cart_pagar', 'Proceder al pago', 'Proceed to payment'],
 
-  // ── Checkout ──
   ['co_titulo', 'Confirmar compra', 'Confirm purchase'],
   ['co_entrarTit', 'Inicia sesión para pagar', 'Log in to pay'],
   ['co_entrarTxt', 'Necesitas una cuenta para completar tu compra.', 'You need an account to complete your purchase.'],
@@ -88,7 +83,6 @@ const T = [
   ['co_alertAgregar', 'Inicia sesión para agregar productos al carrito.', 'Log in to add products to the cart.'],
   ['co_alertStock', 'Solo hay {n} disponibles (ya tienes {c} en el carrito).', 'Only {n} available (you already have {c} in the cart).'],
 
-  // ── validación de entrega (pedidos.js) ──
   ['v_nombre', 'Escribe tu nombre completo.', 'Enter your full name.'],
   ['v_direccion', 'Escribe una dirección de entrega válida.', 'Enter a valid delivery address.'],
   ['v_telefono', 'El teléfono debe tener 10 dígitos.', 'The phone number must have 10 digits.'],
@@ -98,7 +92,6 @@ const T = [
   ['v_sesionPagar', 'Inicia sesión para continuar con el pago.', 'Log in to continue with the payment.'],
   ['v_sinConfirmacion', 'No se recibió confirmación del pedido.', 'No order confirmation received.'],
 
-  // ── FormularioEntrega ──
   ['ent_otro', '➕ Usar otro domicilio', '➕ Use another address'],
   ['ent_nombre', 'Nombre completo', 'Full name'],
   ['ent_phNombre', 'Ej. Juan Pérez', 'E.g. John Smith'],
@@ -127,7 +120,6 @@ const T = [
   ['ent_procesando', 'Procesando pedido...', 'Processing order...'],
   ['ent_confirmar', 'Confirmar y enviar pedido', 'Confirm and place order'],
 
-  // ── Mapa ──
   ['map_marca', 'Marca tu ubicación de entrega', 'Mark your delivery location'],
   ['map_usar', '📍 Usar mi ubicación', '📍 Use my location'],
   ['map_noCarga', 'No se pudo cargar el mapa.', 'Could not load the map.'],
@@ -138,7 +130,6 @@ const T = [
   ['map_ok', '✓ La ubicación se guardará con tu pedido (puedes arrastrar el pin para ajustarla).', '✓ The location will be saved with your order (you can drag the pin to adjust it).'],
   ['map_osm', 'Abrir en OpenStreetMap', 'Open in OpenStreetMap'],
 
-  // ── ResumenPedido / PedidoConfirmado ──
   ['res_titulo', 'Resumen del pedido', 'Order summary'],
   ['res_vacio', 'Tu carrito está vacío.', 'Your cart is empty.'],
   ['res_envio', 'Envío', 'Shipping'],
@@ -152,7 +143,6 @@ const T = [
   ['ok_estado', 'Estado', 'Status'],
   ['ok_volver', 'Volver a la tienda', 'Back to the store'],
 
-  // ── Historial ──
   ['his_cargando', 'Cargando compras...', 'Loading orders...'],
   ['his_entrar', 'Inicia sesión para ver tus compras.', 'Log in to see your orders.'],
   ['his_vacio', 'Aún no hay compras registradas.', 'There are no orders yet.'],
@@ -178,7 +168,6 @@ const T = [
   ['his_alertFactura', 'Factura {f} generada (estado: {e}). Puedes verla en "Facturas".', 'Invoice {f} generated (status: {e}). You can see it under "Invoices".'],
   ['his_alertVenta', 'Venta {f} facturada. Puedes verla en "Facturas".', 'Sale {f} invoiced. You can see it under "Invoices".'],
 
-  // ── Facturas ──
   ['fac_tituloAdmin', 'Ventas facturadas', 'Invoiced sales'],
   ['fac_tituloCliente', 'Mis facturas', 'My invoices'],
   ['fac_entrar', 'Inicia sesión para ver tus facturas.', 'Log in to see your invoices.'],
@@ -195,7 +184,6 @@ const T = [
   ['fac_pdf', 'PDF / HTML', 'PDF / HTML'],
   ['fac_error', 'Error: {e}', 'Error: {e}'],
 
-  // ── SolicitarFactura / RegistrarVenta ──
   ['sf_titulo', 'Solicitar factura — Pedido #{id}', 'Request invoice — Order #{id}'],
   ['sf_cargando', 'Cargando catálogos...', 'Loading catalogs...'],
   ['sf_guardados', 'Mis datos fiscales guardados', 'My saved tax details'],
@@ -221,7 +209,6 @@ const T = [
   ['rv_facturando', 'Facturando…', 'Invoicing…'],
   ['rv_facturar', 'Facturar venta', 'Invoice sale'],
 
-  // ── Domicilios / Legal consent ──
   ['dom_titulo', 'Mis domicilios', 'My addresses'],
   ['dom_vacio', 'Aún no tienes domicilios guardados. Se guardan al comprar: marca “Guardar este domicilio” en el checkout.', 'You have no saved addresses yet. They are saved when you buy: check “Save this address” at checkout.'],
   ['dom_pred', 'Predeterminado', 'Default'],
@@ -240,7 +227,6 @@ const T = [
   ['leg_si', 'Aceptar y continuar', 'Accept and continue'],
   ['leg_guardando', 'Guardando...', 'Saving...'],
 
-  // ── Login / Registro ──
   ['log_titulo', 'Iniciar sesión', 'Log in'],
   ['log_email', 'Email', 'Email'],
   ['log_phEmail', 'Ingresa tu email', 'Enter your email'],
@@ -266,7 +252,6 @@ const T = [
   ['reg_o', 'o regístrate con', 'or sign up with'],
   ['reg_yaTienes', '¿Ya tienes cuenta?', 'Already have an account?'],
 
-  // ── Dashboard ──
   ['dash_estadisticas', 'Estadísticas', 'Statistics'],
   ['dash_stock', 'Stock en vivo', 'Live stock'],
   ['dash_crear', 'Crear producto', 'Create product'],
@@ -291,7 +276,6 @@ const T = [
   ['dash_confTxt', 'Se eliminará {n}. Esta acción no se puede deshacer.', '{n} will be deleted. This action cannot be undone.'],
   ['dash_si', 'Sí, eliminar', 'Yes, delete'],
 
-  // ── FormularioProducto ──
   ['fp_nombre', 'Nombre', 'Name'],
   ['fp_precio', 'Precio (MXN)', 'Price (MXN)'],
   ['fp_peso', 'Peso del producto (kg)', 'Product weight (kg)'],
@@ -307,7 +291,6 @@ const T = [
   ['fp_eCategoria', 'Elige una categoría.', 'Choose a category.'],
   ['fp_eImagen', 'Sube una imagen del producto.', 'Upload a product image.'],
 
-  // ── Estadísticas ──
   ['est_titulo', 'Estadísticas', 'Statistics'],
   ['est_cargando', 'Cargando estadísticas...', 'Loading statistics...'],
   ['est_ventasTot', 'Ventas totales', 'Total sales'],
@@ -324,7 +307,6 @@ const T = [
 const ui = { es: {}, en: {} };
 for (const [k, es, en] of T) { ui.es[k] = es; ui.en[k] = en; }
 
-// Nombres de categoría que vienen de la BD (los desconocidos se muestran tal cual)
 const categorias = { en: { Alimentos: 'Food', Juguetes: 'Toys', Accesorios: 'Accessories' } };
 
 let loc = 'es';
@@ -345,7 +327,6 @@ export function setLocale(l) {
   subs.forEach((f) => f());
 }
 
-// Cambia el idioma sin recargar y actualiza la URL (/ ↔ /en/)
 export function toggleLocale() {
   const nuevo = otroIdioma();
   setLocale(nuevo);
@@ -363,7 +344,6 @@ export function t(k, vars) {
 
 export const categoria = (nombre) => categorias[loc]?.[nombre] ?? nombre;
 
-// Estatus del pedido ("Pagado (PayPal)", "Pendiente de pago (Efectivo)", "Entregado"…)
 export const estatus = (s = '') =>
   loc === 'en'
     ? s.replace('Pendiente de pago', 'Pending payment').replace('Pendiente', 'Pending')
