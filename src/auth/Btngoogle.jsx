@@ -7,6 +7,13 @@ const MUTATION = `
     loginGoogle(idToken: $idToken) { token usuario { id nombre email rol } }
   }`;
 
+let googleInicializado = false;
+let callbackActivo = null;
+
+function recibirCredencialGoogle({ credential }) {
+  callbackActivo?.(credential);
+}
+
 // Sirve igual para iniciar sesión y para registrarse (el back crea la cuenta si no existe)
 export function BotonGoogle({ onLogin, onError }) {
   const ref = useRef(null);
@@ -16,24 +23,29 @@ export function BotonGoogle({ onLogin, onError }) {
   useEffect(() => {
     if (!CLIENT_ID || !ref.current) return undefined;
     let cancelado = false;
+    const manejarLogin = async (credential) => {
+      try {
+        const d = await fetchGraphQL(MUTATION, { idToken: credential });
+        cb.current.onLogin(d.loginGoogle);
+      } catch (e) {
+        cb.current.onError(e.message);
+      }
+    };
+    callbackActivo = manejarLogin;
 
     const iniciar = () => {
       if (cancelado || !window.google?.accounts?.id) return;
-      window.google.accounts.id.initialize({
-        client_id: CLIENT_ID,
-        callback: async ({ credential }) => {
-          try {
-            const d = await fetchGraphQL(MUTATION, { idToken: credential });
-            cb.current.onLogin(d.loginGoogle);
-          } catch (e) {
-            cb.current.onError(e.message);
-          }
-        },
+      if (!googleInicializado) {
+        window.google.accounts.id.initialize({
+          client_id: CLIENT_ID,
+          callback: recibirCredencialGoogle,
+        });
+        googleInicializado = true;
+      }
+      window.google.accounts.id.renderButton(ref.current, {
+        theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill',
+        width: Math.min(400, Math.max(200, Math.floor(ref.current.parentElement.clientWidth))),
       });
-     window.google.accounts.id.renderButton(ref.current, {
-     theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill',
-     width: Math.min(400, Math.max(200, Math.floor(ref.current.parentElement.clientWidth))),
-    });
     };
 
     if (window.google?.accounts?.id) {
@@ -49,7 +61,10 @@ export function BotonGoogle({ onLogin, onError }) {
       }
       s.addEventListener('load', iniciar, { once: true });
     }
-    return () => { cancelado = true; };
+    return () => {
+      cancelado = true;
+      if (callbackActivo === manejarLogin) callbackActivo = null;
+    };
   }, []);
 
   if (!CLIENT_ID) return <p className="nota">Configura PUBLIC_GOOGLE_CLIENT_ID para habilitar Google.</p>;
