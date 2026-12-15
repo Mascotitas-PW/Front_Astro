@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { fetchGraphQL, GRAPHQL_ENDPOINT, obtenerToken } from '../graphql/client';
 
 const BASE = GRAPHQL_ENDPOINT.replace(/\/graphql\/?$/, '');
@@ -79,7 +80,7 @@ export async function descargarXml(facturaId, folio) {
   const resp = await fetch(`${BASE}/api/facturas/${facturaId}/xml`, {
     headers: { Authorization: `Bearer ${token}` },
   });
-  if (!resp.ok) throw new Error('No se pudo descargar el XML.');
+  if (!resp.ok) throw new Error(t('No se pudo descargar el XML.'));
   const blob = await resp.blob();
   descargar(URL.createObjectURL(blob), `factura-A${folio}.xml`);
 }
@@ -89,7 +90,7 @@ export async function descargarPdf(facturaId, folio) {
   const resp = await fetch(`${BASE}/api/facturas/${facturaId}/pdf`, {
     headers: { Authorization: `Bearer ${token}` },
   });
-  if (!resp.ok) throw new Error('No se pudo descargar la factura.');
+  if (!resp.ok) throw new Error(t('No se pudo descargar la factura.'));
   const blob = await resp.blob();
   const ext = blob.type === 'application/pdf' ? 'pdf' : 'html';
   descargar(URL.createObjectURL(blob), `factura-A${folio}.${ext}`);
@@ -100,7 +101,7 @@ export async function verHtml(facturaId) {
   const resp = await fetch(`${BASE}/api/facturas/${facturaId}/pdf`, {
     headers: { Authorization: `Bearer ${token}` },
   });
-  if (!resp.ok) throw new Error('No se pudo abrir la factura.');
+  if (!resp.ok) throw new Error(t('No se pudo abrir la factura.'));
   const blob = await resp.blob();
   window.open(URL.createObjectURL(blob), '_blank');
 }

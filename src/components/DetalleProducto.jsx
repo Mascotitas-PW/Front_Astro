@@ -3,7 +3,7 @@ import { useStore } from '../hooks/useStore';
 import { urlImagen, SIN_IMAGEN } from '../services/imagenes';
 import { obtenerUsuarioSesion } from '../auth/auth';
 import { dinero } from '../services/pedidos';
-import { t } from '../i18n';
+import { t, nombreProducto } from '../i18n';
 
 export function DetalleProducto({ productoId }) {
   const { productos, carrito, cantidadSeleccionada, cambiarCantidad, agregarAlCarrito, cambiarPantalla } = useStore();
@@ -35,10 +35,10 @@ export function DetalleProducto({ productoId }) {
       <button className="detalle-cerrar neu-btn" onClick={() => cambiarPantalla('HOME')} aria-label={t('Cerrar')}>✕</button>
       <img
         src={src}
-        alt={producto.nombre}
+        alt={nombreProducto(producto.nombre)}
         onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = SIN_IMAGEN; }}
       />
-      <h2>{producto.nombre}</h2>
+      <h2>{nombreProducto(producto.nombre)}</h2>
       <p className="detalle-precio">{dinero(producto.precio)} <small className="mas-iva">{t('+ IVA')}</small></p>
       <span className={`badge ${claseStock}`}>
         {stock <= 0 ? t('Agotado') : `${t('Stock')}: ${stock} ${t('disponibles')}`}

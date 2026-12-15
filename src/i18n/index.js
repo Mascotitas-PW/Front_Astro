@@ -313,7 +313,79 @@ const T = [
   ['est_porCat', 'Ventas por categoría', 'Sales by category'],
 ];
 
+// Frases que los componentes pasan directo a t() y no tenían clave
+const EXTRA = [
+  ["Reducir", "Decrease"],
+  ["Aumentar", "Increase"],
+  ["disponibles", "available"],
+  ["máx.", "max."],
+  ["ya tienes", "you already have"],
+  ["en el carrito", "in the cart"],
+  ["El buscador de direcciones no respondió.", "The address search did not respond."],
+  ["Usar mi ubicación", "Use my location"],
+  ["La ubicación se guardará con tu pedido (puedes arrastrar el pin para ajustarla).", "The location will be saved with your order (you can drag the pin to adjust it)."],
+  ["No se pudo cargar PayPal.", "Could not load PayPal."],
+  ["El servidor devolvió una respuesta inválida.", "The server returned an invalid response."],
+  ["Error del servidor", "Server error"],
+  ["Inicia sesión para pagar con PayPal.", "Log in to pay with PayPal."],
+  ["El servidor no devolvió el ID de la orden PayPal.", "The server did not return the PayPal order ID."],
+  ["PayPal no devolvió el orderID.", "PayPal did not return the orderID."],
+  ["PayPal no completó el pago", "PayPal did not complete the payment"],
+  ["estado", "status"],
+  ["desconocido", "unknown"],
+  ["PayPal no está disponible para esta cuenta.", "PayPal is not available for this account."],
+  ["Pago cancelado.", "Payment cancelled."],
+  ["Configura PUBLIC_PAYPAL_CLIENT_ID para habilitar PayPal.", "Set PUBLIC_PAYPAL_CLIENT_ID to enable PayPal."],
+  ["Principal", "Main"],
+  ["Usar otros datos", "Use other details"],
+  ["No se pudo consultar el código postal", "Could not look up the postal code"],
+  ["Casa", "Home"],
+  ["El pago fue aprobado, pero no se pudo guardar el pedido", "The payment was approved, but the order could not be saved"],
+  ["Actualizar", "Update"],
+  ["Se eliminará", "This will delete"],
+  ["Esta acción no se puede deshacer.", "This action cannot be undone."],
+  ["eliminado.", "deleted."],
+  ["¿Eliminar el domicilio", "Delete the address"],
+  ["C.P.", "ZIP"],
+  ["Con ubicación en el mapa", "With map location"],
+  ["Registra la venta de un pedido entregado desde", "Record the sale of a delivered order from"],
+  ["XML", "XML"],
+  ["Error", "Error"],
+  ["Usar otro domicilio", "Use another address"],
+  ["completa los datos manualmente.", "fill in the details manually."],
+  ["días", "days"],
+  ["PayPal", "PayPal"],
+  ["Guardar", "Save"],
+  ["Venta", "Sale"],
+  ["facturada. Puedes verla en \"Facturas\".", "invoiced. You can see it under \"Invoices\"."],
+  ["Factura", "Invoice"],
+  ["generada", "generated"],
+  ["Puedes verla en \"Facturas\".", "You can see it under \"Invoices\"."],
+  ["Usuario", "User"],
+  ["No registrada", "Not provided"],
+  ["Ocurrió un error:", "An error occurred:"],
+  ["Productos de", "Products in"],
+  ["productos encontrados", "products found"],
+  ["Tu pedido", "Your order"],
+  ["fue registrado correctamente.", "was registered successfully."],
+  ["Inicia sesión para continuar con tu compra.", "Log in to continue your purchase."],
+  ["No se pudo cargar Mercado Pago.", "Could not load Mercado Pago."],
+  ["Configura PUBLIC_MP_KEY para habilitar el pago con tarjeta.", "Set PUBLIC_MP_KEY to enable card payments."],
+  ["Ocurrió un error en el formulario de pago.", "The payment form ran into an error."],
+  ["No se pudo descargar el XML.", "Could not download the XML."],
+  ["No se pudo descargar la factura.", "Could not download the invoice."],
+  ["No se pudo abrir la factura.", "Could not open the invoice."],
+  ["El pedido no es válido.", "The order is not valid."],
+];
+
+// Nombres de productos: 'nombre exacto en la base de datos': 'nombre en inglés'
+const productosEn = {
+  // 'Croquetas para perro 2 kg': 'Dry dog food 2 kg',
+};
+
 const ui = { es: {}, en: {} };
+const porTexto = new Map(EXTRA); // español -> inglés
+for (const [, es, en] of T) porTexto.set(es, en);
 for (const [k, es, en] of T) { ui.es[k] = es; ui.en[k] = en; }
 
 const categorias = { en: { Alimentos: 'Food', Juguetes: 'Toys', Accesorios: 'Accessories' } };
@@ -346,10 +418,13 @@ export const useLocale = () =>
   useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => loc, () => loc);
 
 export function t(k, vars) {
-  let s = ui[loc][k] ?? ui.es[k] ?? k;
+  // Acepta una clave ('cancelar') o el texto en español ('Cancelar')
+  let s = ui[loc][k] ?? (loc === 'en' ? porTexto.get(k) : undefined) ?? ui.es[k] ?? k;
   if (vars) for (const x in vars) s = s.replaceAll(`{${x}}`, vars[x]);
   return s;
 }
+
+export const nombreProducto = (nombre) => (loc === 'en' ? productosEn[nombre] ?? nombre : nombre);
 
 export const categoria = (nombre) => categorias[loc]?.[nombre] ?? nombre;
 

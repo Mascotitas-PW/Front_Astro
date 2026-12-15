@@ -1,5 +1,5 @@
 import { dinero } from '../services/pedidos';
-import { t } from '../i18n';
+import { t, nombreProducto } from '../i18n';
 
 export default function ResumenPedido({ carrito, subtotal, envio, descuentoEnvio = 0, iva, total }) {
   return (
@@ -11,7 +11,7 @@ export default function ResumenPedido({ carrito, subtotal, envio, descuentoEnvio
       ) : (
         carrito.map((item) => (
           <div key={item.id} className="resumen-linea">
-            <span>{item.nombre} (x{item.cantidad})</span>
+            <span>{nombreProducto(item.nombre)} (x{item.cantidad})</span>
             <span>{dinero(item.precio * item.cantidad)}</span>
           </div>
         ))

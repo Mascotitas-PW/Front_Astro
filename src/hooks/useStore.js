@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useSyncExternalStore } from 'react';
 import { GRAPHQL_ENDPOINT } from '../graphql/client';
 import { obtenerUsuarioSesion, cerrarSesion as limpiarSesion } from '../auth/auth';
@@ -133,7 +134,7 @@ const acciones = {
   cambiarPantalla(pantalla) {
     const usuarioActual = sincronizarUsuarioDesdeSesion();
     if (pantalla === 'CHECKOUT' && !usuarioActual) {
-      alert('Inicia sesión para continuar con tu compra.');
+      alert(t('co_alertCompra'));
       actualizarState({ pantalla: 'LOGIN' });
       return;
     }
@@ -146,14 +147,14 @@ const acciones = {
   agregarAlCarrito(producto, cantidad) {
     const usuarioActual = sincronizarUsuarioDesdeSesion();
     if (!usuarioActual) {
-      alert('Inicia sesión para agregar productos al carrito.');
+      alert(t('co_alertAgregar'));
       actualizarState({ pantalla: 'LOGIN' });
       return;
     }
     const actual = state.productos.find((p) => p.id === producto.id) ?? producto;
     const enCarrito = state.carrito.find((i) => i.id === producto.id)?.cantidad ?? 0;
     if (enCarrito + cantidad > actual.stock) {
-      alert(`Solo hay ${actual.stock} disponibles (ya tienes ${enCarrito} en el carrito).`);
+      alert(t('co_alertStock', { n: actual.stock, c: enCarrito }));
       return;
     }
     const carrito = enCarrito

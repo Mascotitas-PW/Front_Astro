@@ -5,7 +5,7 @@ import ContextSection from "../layout/ContextSection";
 import Footer from "../layout/Footer";
 import ProductoCard from "../components/ProductoCard";
 import Skeleton from "../components/Skeleton";
-import { t } from '../i18n';
+import { t, nombreProducto, categoria as nombreCategoria } from '../i18n';
 
 export function Home() {
   const {
@@ -22,7 +22,7 @@ export function Home() {
 
   const productosVisibles = productos.filter((producto) => {
     const coincideCategoria = !categoriaSeleccionada || producto.categoria === categoriaSeleccionada;
-    return coincideCategoria && producto.nombre.toLowerCase().includes(busqueda.toLowerCase());
+    return coincideCategoria && nombreProducto(producto.nombre).toLowerCase().includes(busqueda.toLowerCase());
   });
 
   return (
@@ -43,7 +43,7 @@ export function Home() {
           )}
 
           <h2 className="sr-only">
-            {categoriaSeleccionada ? `${t('Productos de')} ${categoriaSeleccionada}` : t('Todos los productos')}
+            {categoriaSeleccionada ? `${t('Productos de')} ${nombreCategoria(categoriaSeleccionada)}` : t('Todos los productos')}
           </h2>
 
           <p className="sr-only" role="status" aria-live="polite">

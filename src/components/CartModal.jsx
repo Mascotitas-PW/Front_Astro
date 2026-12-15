@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '../hooks/useStore';
 import { dinero } from '../services/pedidos';
-import { t } from '../i18n';
+import { t, nombreProducto } from '../i18n';
 
 export function CartModal({ isOpen, onClose, onGoToCheckout }) {
   const { carrito, eliminarDelCarrito, actualizarCantidad, totalCarrito } = useStore();
@@ -26,14 +26,14 @@ export function CartModal({ isOpen, onClose, onGoToCheckout }) {
               {carrito.map((item) => (
                 <div key={item.id} className="cart-item">
                   <div>
-                    <strong style={{ display: 'block' }}>{item.nombre}</strong>
+                    <strong style={{ display: 'block' }}>{nombreProducto(item.nombre)}</strong>
                     <small>{dinero(item.precio)} {t('c/u')}</small>
                   </div>
                   <div className="cart-cantidad">
                     <button
                       className="neu-btn"
                       onClick={() => actualizarCantidad(item.id, item.cantidad - 1)}
-                      aria-label={`${t('Reducir')} ${item.nombre}`}
+                      aria-label={`${t('Reducir')} ${nombreProducto(item.nombre)}`}
                     >
                       −
                     </button>
@@ -41,14 +41,14 @@ export function CartModal({ isOpen, onClose, onGoToCheckout }) {
                     <button
                       className="neu-btn"
                       onClick={() => actualizarCantidad(item.id, item.cantidad + 1)}
-                      aria-label={`${t('Aumentar')} ${item.nombre}`}
+                      aria-label={`${t('Aumentar')} ${nombreProducto(item.nombre)}`}
                     >
                       +
                     </button>
                     <button
                       className="neu-btn"
                       onClick={() => eliminarDelCarrito(item.id)}
-                      aria-label={`${t('Eliminar')} ${item.nombre}`}
+                      aria-label={`${t('Eliminar')} ${nombreProducto(item.nombre)}`}
                     >
                       🗑
                     </button>

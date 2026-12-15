@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useEffect, useRef } from 'react';
 
 const MERCADOPAGO_PUBLIC_KEY = import.meta.env.PUBLIC_MP_KEY;
@@ -18,7 +19,7 @@ function cargarSdkMercadoPago() {
     }
 
     script.addEventListener('load', resolve, { once: true });
-    script.addEventListener('error', () => reject(new Error('No se pudo cargar Mercado Pago.')), { once: true });
+    script.addEventListener('error', () => reject(new Error(t('No se pudo cargar Mercado Pago.'))), { once: true });
   });
 }
 
@@ -37,7 +38,7 @@ export function useBrickMercadoPago({ activo, total, onSubmit, onReady, onError 
     if (!activo || !total) return undefined;
 
     if (!MERCADOPAGO_PUBLIC_KEY) {
-      callbacks.current.onError('Configura PUBLIC_MP_KEY para habilitar el pago con tarjeta.');
+      callbacks.current.onError(t('Configura PUBLIC_MP_KEY para habilitar el pago con tarjeta.'));
       return undefined;
     }
 
@@ -57,7 +58,7 @@ export function useBrickMercadoPago({ activo, total, onSubmit, onReady, onError 
             onSubmit: (formData) => callbacks.current.onSubmit(formData),
             onError: (error) => {
               console.error('Error en Mercado Pago Brick:', error);
-              callbacks.current.onError('Ocurrió un error en el formulario de pago.');
+              callbacks.current.onError(t('Ocurrió un error en el formulario de pago.'));
             },
           },
         });

@@ -53,7 +53,7 @@ export function SolicitarFactura({ pedidoId, numeroPedido, onFacturaEmitida, onC
     try {
       const pedidoIdNormalizado = Number(pedidoId);
       if (!Number.isInteger(pedidoIdNormalizado) || pedidoIdNormalizado <= 0) {
-        throw new Error('El pedido no es válido.');
+        throw new Error(t('El pedido no es válido.'));
       }
 
       // Si eligió un perfil guardado y no editó, usar el id; si es nuevo o editó, mandar los datos

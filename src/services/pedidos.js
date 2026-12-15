@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import {
   GRAPHQL_ENDPOINT, API_BASE_URL, fetchGraphQL, obtenerTokenRequerido, MENSAJE_SESION_EXPIRADA,
 } from '../graphql/client';
@@ -71,7 +72,7 @@ export async function cotizarEnvio({ carrito, entrega }) {
 
   const data = await response.json().catch(() => ({}));
   if (response.status === 401) throw new Error(MENSAJE_SESION_EXPIRADA);
-  if (response.status === 404) throw new Error('Código postal no encontrado.');
+  if (response.status === 404) throw new Error(t('Código postal no encontrado.'));
   if (response.status === 400) throw new Error(data.message || data.error || 'No se pudo cotizar el envío. Verifica los datos de entrega.');
   if (!response.ok) throw new Error(data.message || `Error al cotizar (${response.status}).`);
   return data;
@@ -128,7 +129,7 @@ export async function crearPedidoConPago({ usuarioId, paymentId, carrito, entreg
       ...datosEntrega(entrega),
     },
   });
-  if (!data?.crearPedido) throw new Error('No se recibió confirmación del pedido.');
+  if (!data?.crearPedido) throw new Error(t('No se recibió confirmación del pedido.'));
   return data.crearPedido;
 }
 
@@ -141,6 +142,6 @@ export async function crearPedidoSinPago({ usuarioId, metodoPago, carrito, entre
       ...datosEntrega(entrega),
     },
   });
-  if (!data?.crearPedidoSinPago) throw new Error('No se recibió confirmación del pedido.');
+  if (!data?.crearPedidoSinPago) throw new Error(t('No se recibió confirmación del pedido.'));
   return data.crearPedidoSinPago;
 }
