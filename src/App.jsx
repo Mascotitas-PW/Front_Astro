@@ -10,6 +10,7 @@ import { DetalleProducto } from './components/DetalleProducto';
 import { Checkout } from './screens/Checkout';
 import { Login } from './screens/Login';
 import { Registro } from './screens/Register';
+import { RecuperarPassword } from './screens/RecuperarPassword';
 import { Historial } from './screens/Historial';
 import { Dashboard } from './screens/Dashboard';
 import { Domicilios } from './screens/Domicilios';
@@ -30,6 +31,7 @@ export default function App({ locale = 'es' }) {
       {pantalla === 'HOME' && <Home />}
       {pantalla === 'LOGIN' && <Login />}
       {pantalla === 'REGISTER' && <Registro />}
+      {pantalla === 'RECUPERAR' && <RecuperarPassword />}
       {pantalla === 'DETALLE_PRODUCTO' && <DetalleProducto productoId={productoSeleccionadoId} />}
       {pantalla === 'CHECKOUT' && <Checkout />}
       {pantalla === 'HISTORIAL' && <Historial />}

@@ -4,7 +4,7 @@ import { GRAPHQL_ENDPOINT } from '../graphql/client';
 import { useStore } from '../hooks/useStore';
 import { obtenerUsuarioSesion, guardarSesion } from '../auth/auth';
 import { BotonGoogle } from '../auth/Btngoogle';
-import { t } from '../i18n';
+import { t, getLocale } from '../i18n';
 
 const MUTATION_LOGIN = `
   mutation ($email: String!, $password: String!) {
@@ -94,6 +94,10 @@ export function Login() {
             {cargando ? t('Entrando...') : t('Iniciar sesión')}
           </button>
         </form>
+
+        <button type="button" className="neu-btn neu-btn-block" onClick={() => cambiarPantalla('RECUPERAR')}>
+          {getLocale() === 'en' ? 'Forgot your password?' : '¿Olvidaste tu contraseña?'}
+        </button>
 
         <div className="divider">{t('o')}</div>
         <BotonGoogle onLogin={iniciarSesion} onError={setError} />
