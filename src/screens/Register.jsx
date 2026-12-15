@@ -10,12 +10,24 @@ const MUTATION_REGISTRO = `
   mutation ($nombre: String!, $email: String!, $password: String!) {
     registrar(nombre: $nombre, email: $email, password: $password)
   }`;
+const MUTATION_VERIFICAR = `
+  mutation ($email: String!, $codigo: String!) {
+    verificarCorreo(email: $email, codigo: $codigo)
+  }`;
+const MUTATION_REENVIAR = `
+  mutation ($email: String!) {
+    reenviarCodigoVerificacion(email: $email)
+  }`;
 
 export function Registro() {
   const { cambiarPantalla, refrescarUsuario } = useStore();
   const [form, setForm] = useState({ nombre: '', email: '', password: '', password2: '' });
   const [error, setError] = useState(null);
+  const [mensaje, setMensaje] = useState(null);
   const [cargando, setCargando] = useState(false);
+  const [emailPendiente, setEmailPendiente] = useState('');
+  const [codigo, setCodigo] = useState('');
+  const [verificado, setVerificado] = useState(false);
 
   const cambiar = (campo) => (e) => setForm((f) => ({ ...f, [campo]: e.target.value }));
 
@@ -29,6 +41,7 @@ export function Registro() {
   const enviar = async (event) => {
     event.preventDefault();
     setError(null);
+    setMensaje(null);
 
     const nombre = form.nombre.trim();
     const email = form.email.trim();
@@ -48,8 +61,54 @@ export function Registro() {
       if (response.errors?.length) return setError(response.errors[0].message);
       if (!response.data?.registrar) return setError(t('El servidor no confirmó la creación de la cuenta.'));
 
-      alert(t('Cuenta creada correctamente. Ahora inicia sesión.'));
-      cambiarPantalla('LOGIN');
+      setEmailPendiente(email);
+      setMensaje(t('reg_codigoEnviado'));
+    } catch {
+      setError(t('Error de conexión con el servidor.'));
+    } finally {
+      setCargando(false);
+    }
+  };
+
+  const verificar = async (event) => {
+    event.preventDefault();
+    setError(null);
+    setMensaje(null);
+    setCargando(true);
+    try {
+      const res = await fetch(GRAPHQL_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query: MUTATION_VERIFICAR,
+          variables: { email: emailPendiente, codigo: codigo.trim() },
+        }),
+      });
+      const response = await res.json();
+      if (response.errors?.length) return setError(response.errors[0].message);
+      if (!response.data?.verificarCorreo) return setError(t('reg_codigoInvalido'));
+      setVerificado(true);
+      setMensaje(t('reg_verificado'));
+    } catch {
+      setError(t('Error de conexión con el servidor.'));
+    } finally {
+      setCargando(false);
+    }
+  };
+
+  const reenviar = async () => {
+    setError(null);
+    setMensaje(null);
+    setCargando(true);
+    try {
+      const res = await fetch(GRAPHQL_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: MUTATION_REENVIAR, variables: { email: emailPendiente } }),
+      });
+      const response = await res.json();
+      if (response.errors?.length) return setError(response.errors[0].message);
+      setMensaje(t('reg_codigoReenviado'));
     } catch {
       setError(t('Error de conexión con el servidor.'));
     } finally {
@@ -63,7 +122,7 @@ export function Registro() {
         <h1>Mascotitas</h1>
         <p className="tagline">{t('Crear cuenta')}</p>
 
-        <form onSubmit={enviar}>
+        {!emailPendiente ? <form onSubmit={enviar}>
           <label htmlFor="nombre">{t('Nombre de usuario')}</label>
           <input
             type="text"
@@ -105,15 +164,48 @@ export function Registro() {
           <button type="submit" className="neu-btn neu-btn-primary neu-btn-block" disabled={cargando}>
             {cargando ? t('Creando cuenta...') : t('Crear cuenta')}
           </button>
-        </form>
+        </form> : verificado ? (
+          <div>
+            <p role="status">{mensaje}</p>
+            <button type="button" className="neu-btn neu-btn-primary neu-btn-block" onClick={() => cambiarPantalla('LOGIN')}>
+              {t('Iniciar sesión')}
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={verificar}>
+            <p>{mensaje}</p>
+            <label htmlFor="codigo-verificacion">{t('reg_codigoLabel')}</label>
+            <input
+              type="text"
+              id="codigo-verificacion"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={8}
+              required
+              value={codigo}
+              onChange={(event) => setCodigo(event.target.value.replace(/\D/g, ''))}
+            />
+            {error && <div role="alert" className="alerta alerta-error">{error}</div>}
+            <button type="submit" className="neu-btn neu-btn-primary neu-btn-block" disabled={cargando || codigo.length !== 8}>
+              {cargando ? t('Cargando...') : t('reg_verificarBtn')}
+            </button>
+            <button type="button" className="neu-btn neu-btn-block" onClick={reenviar} disabled={cargando}>
+              {t('reg_reenviarBtn')}
+            </button>
+          </form>
+        )}
 
-        <div className="divider">{t('o regístrate con')}</div>
-        <BotonGoogle onLogin={entrarConGoogle} onError={setError} />
+        {!emailPendiente && <>
+          <div className="divider">{t('o regístrate con')}</div>
+          <BotonGoogle onLogin={entrarConGoogle} onError={setError} />
+        </>}
 
-        <div className="divider">{t('¿Ya tienes cuenta?')}</div>
-        <button type="button" className="neu-btn neu-btn-block" onClick={() => cambiarPantalla('LOGIN')}>
-          {t('Iniciar sesión')}
-        </button>
+        {!emailPendiente && <>
+          <div className="divider">{t('¿Ya tienes cuenta?')}</div>
+          <button type="button" className="neu-btn neu-btn-block" onClick={() => cambiarPantalla('LOGIN')}>
+            {t('Iniciar sesión')}
+          </button>
+        </>}
       </div>
     </div>
   );

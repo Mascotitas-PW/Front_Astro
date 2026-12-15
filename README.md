@@ -102,7 +102,7 @@ Para ir a otra pantalla se usa `cambiarPantalla('NOMBRE')` del store. La tienda 
 - **Catálogo:** se guarda en caché local para mostrarse al instante y se refresca en segundo plano; se actualiza en vivo con las suscripciones `onStockActualizado` y `onProductoCambiado`.
 - **Checkout:** el resumen muestra el envío cotizado y, si el subtotal es de $500 MXN o más, una línea de descuento de envío por el mismo importe, de modo que el envío queda en cero. El total que se muestra es informativo; el back recalcula el monto real. El pago con tarjeta usa el Brick de Mercado Pago, y el de PayPal crea y captura la orden en el back.
 - **Consentimiento legal:** la primera vez (y cada vez que cambia `VERSION_LEGAL`, actualmente `2026-11`) se pide aceptar términos y aviso de privacidad.
-- **Carrito:** vive en memoria del estado global; se vacía al cerrar sesión o recargar la página. El envío es gratis desde $500 MXN (subtotal igual o mayor a 500).
+- **Carrito:** se conserva en `localStorage` al recargar la página y se vacía al cerrar sesión. El envío es gratis desde $500 MXN (subtotal igual o mayor a 500).
 - **Idioma:** el cambio de idioma no recarga la página; actualiza la URL (`/` o `/en/`) con `history.pushState`.
 
 ## Responsive, idiomas y PWA

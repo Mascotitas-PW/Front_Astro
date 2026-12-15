@@ -251,6 +251,13 @@ const T = [
   ['reg_noConfirmo', 'El servidor no confirmó la creación de la cuenta.', 'The server did not confirm the account creation.'],
   ['reg_creada', 'Cuenta creada correctamente. Ahora inicia sesión.', 'Account created successfully. Now log in.'],
   ['reg_creando', 'Creando cuenta...', 'Creating account...'],
+  ['reg_codigoEnviado', 'Te enviamos un código de 8 dígitos. Revisa tu correo; vence en 10 minutos.', 'We sent an 8-digit code. Check your email; it expires in 10 minutes.'],
+  ['reg_codigoLabel', 'Código de verificación', 'Verification code'],
+  ['reg_verificarBtn', 'Verificar correo', 'Verify email'],
+  ['reg_reenviarBtn', 'Reenviar código', 'Resend code'],
+  ['reg_codigoInvalido', 'El código no es válido o ya venció.', 'The code is invalid or has expired.'],
+  ['reg_codigoReenviado', 'Si la cuenta necesita verificación, enviaremos un nuevo código.', 'If the account needs verification, we will send a new code.'],
+  ['reg_verificado', 'Correo verificado. Ya puedes iniciar sesión.', 'Email verified. You can now log in.'],
   ['reg_o', 'o regístrate con', 'or sign up with'],
   ['reg_yaTienes', '¿Ya tienes cuenta?', 'Already have an account?'],
 

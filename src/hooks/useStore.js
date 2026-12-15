@@ -5,6 +5,7 @@ import { suscribirStock, suscribirProductos } from '../services/stockEnVivo';
 
 const enNavegador = typeof window !== 'undefined';
 const CACHE = 'mascotitas:productos';
+const CACHE_CARRITO = 'mascotitas:carrito';
 const URLS = import.meta.env.DEV
   ? [GRAPHQL_ENDPOINT, 'http://localhost:5097/graphql']
   : [GRAPHQL_ENDPOINT];
@@ -17,8 +18,20 @@ function leerCache() {
 function guardarCache(productos) {
   try { localStorage.setItem(CACHE, JSON.stringify(productos)); } catch { /* sin espacio */ }
 }
+function leerCarrito() {
+  if (!enNavegador) return [];
+  try {
+    const carrito = JSON.parse(localStorage.getItem(CACHE_CARRITO) || '[]');
+    return Array.isArray(carrito) ? carrito : [];
+  } catch { return []; }
+}
+function guardarCarrito(carrito) {
+  if (!enNavegador) return;
+  try { localStorage.setItem(CACHE_CARRITO, JSON.stringify(carrito)); } catch { /* sin espacio */ }
+}
 
 const cacheInicial = leerCache();
+const usuarioInicial = obtenerUsuarioSesion();
 let state = {
   productos: cacheInicial,
   cargando: cacheInicial.length === 0,
@@ -28,13 +41,14 @@ let state = {
   productoSeleccionadoId: null,
   cantidadSeleccionada: 1,
   busqueda: '',
-  carrito: [],
-  usuario: obtenerUsuarioSesion(),
+  carrito: usuarioInicial ? leerCarrito() : [],
+  usuario: usuarioInicial,
 };
 const listeners = new Set();
 
 function actualizarState(cambios) {
   state = { ...state, ...cambios };
+  if ('carrito' in cambios) guardarCarrito(state.carrito);
   listeners.forEach((listener) => listener());
 }
 
